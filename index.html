@@ -2,26 +2,41 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Смена на ЧАЭС</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ЧАЭС 3D: Смена управляющего</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="game">
-    <header class="hud">
-      <h1>Смена на ЧАЭС</h1>
-      <div class="hud-row">
-        <div>Этап: <span id="stageName">Квартира</span></div>
-        <div>Энергия: <span id="energy">100</span>%</div>
-      </div>
-      <div class="bar-wrap"><div id="progressBar" class="bar"></div></div>
-    </header>
+  <canvas id="gameCanvas"></canvas>
 
-    <section id="scene" class="scene"></section>
+  <section class="hud">
+    <h1>ЧАЭС 3D: Смена управляющего</h1>
+    <p id="objective">Цель: выйди из квартиры и доберись до авто.</p>
+    <div class="stats">
+      <span>Энергия: <strong id="energy">100%</strong></span>
+      <span>Стабильность: <strong id="stability">50%</strong></span>
+      <span>Реактор: <strong id="reactor">50%</strong></span>
+      <span>Охлаждение: <strong id="coolant">50%</strong></span>
+      <span>Турбина: <strong id="turbine">50%</strong></span>
+    </div>
+    <p id="hint" class="hint">WASD / свайпы — движение. E / кнопка ACTION — взаимодействие.</p>
+  </section>
 
-    <footer class="actions" id="actions"></footer>
-  </main>
+  <section class="touch" aria-label="mobile controls">
+    <div class="move-grid">
+      <button data-key="KeyW">▲</button>
+      <button data-key="KeyA">◀</button>
+      <button data-key="KeyS">▼</button>
+      <button data-key="KeyD">▶</button>
+    </div>
+    <div class="actions-grid">
+      <button id="actionBtn">ACTION</button>
+      <button data-key="Digit1">Реактор +</button>
+      <button data-key="Digit2">Вода +</button>
+      <button data-key="Digit3">Турбина +</button>
+    </div>
+  </section>
 
-  <script src="game.js"></script>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
