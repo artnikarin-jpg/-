@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Смена на ЧАЭС — 3D</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <section class="hud" aria-live="polite">
+    <h1>Смена на ЧАЭС — 3D</h1>
+    <p id="objective">Цель: выйдите из квартиры и подойдите к машине.</p>
+    <div class="stats">
+      <span>Энергия: <strong id="energy">100%</strong></span>
+      <span>Стабильность: <strong id="stability">50%</strong></span>
+      <span>Реактор: <strong id="reactor">50%</strong></span>
+      <span>Охлаждение: <strong id="coolant">50%</strong></span>
+      <span>Турбина: <strong id="turbine">50%</strong></span>
+    </div>
+    <p id="hint" class="hint">Управление: WASD (или кнопки). Взаимодействие: E / ACTION.</p>
+  </section>
+
+  <section class="touch" aria-label="Сенсорное управление">
+    <div class="move-pad">
+      <button data-key="KeyW" aria-label="Вперёд">▲</button>
+      <button data-key="KeyA" aria-label="Влево">◀</button>
+      <button data-key="KeyS" aria-label="Назад">▼</button>
+      <button data-key="KeyD" aria-label="Вправо">▶</button>
+    </div>
+
+    <div class="action-pad">
+      <button id="actionBtn">ACTION</button>
+      <button data-key="Digit1">Реактор +</button>
+      <button data-key="Digit2">Охлаждение +</button>
+      <button data-key="Digit3">Турбина +</button>
+    </div>
+  </section>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
